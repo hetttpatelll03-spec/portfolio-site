@@ -4,146 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Het Patel — Portfolio</title>
-<meta name="description" content="Het Patel — Computer Science student at Rutgers University, building software informed by three years of warehouse operations experience at Amazon.">
+<meta name="description" content="Het Patel, CS student at Rutgers. I build tools I actually use, like SouLzz, a voice assistant that runs on my own PC.">
+<meta name="theme-color" content="#050506">
+<link rel="preload" href="assets/fonts/jersey-10-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#work">Skip to the work</a>
 
-<header class="site-header">
-  <nav class="nav container">
-    <a class="nav-brand" href="#top">Het Patel</a>
-    <ul class="nav-links">
-      <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#projects" data-nav="projects">Projects</a></li>
-      <li><a href="#skills" data-nav="skills">Skills</a></li>
-      <li><a href="#contact" data-nav="contact">Contact</a></li>
+<header class="top">
+  <a class="mark" href="#top"><span class="mark-dot" aria-hidden="true"></span>het patel</a>
+  <nav aria-label="Sections">
+    <ul class="nav">
+      <li><a href="#work" data-nav="work">work</a></li>
+      <li><a href="#about" data-nav="about">about</a></li>
+      <li><a href="#contact" data-nav="contact">contact</a></li>
     </ul>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
   </nav>
 </header>
 
 <main id="top">
-
-  <section class="hero" id="hero">
-    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-    <div class="hero-content container">
-      <img class="profile-photo reveal" src="assets/profile.jpg" alt="Het Patel headshot" width="140" height="140">
-      <div class="hero-text">
-      <p class="hero-eyebrow reveal">Hi, I'm</p>
-      <h1 class="hero-name reveal">Het Patel</h1>
-      <p class="hero-tagline reveal">Computer Science student building software shaped by real warehouse operations experience.</p>
-      <p class="hero-sub reveal">
-        B.S. Computer Science candidate at Rutgers University – New Brunswick (expected May 2028),
-        currently a Sortation Associate &amp; Process Guide in Amazon's DDU Dispatch operation.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#projects">See my projects</a>
-        <a class="btn btn-secondary" href="#contact">Get in touch</a>
-      </div>
-      </div>
-    </div>
+  <section class="hero" aria-labelledby="name">
+    <h1 class="name" id="name">het patel<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lede">CS student at Rutgers. I build tools I actually use, mostly after night shifts at an Amazon delivery station.</p>
+    <p class="actions">
+      <a class="act act-main" href="#work">see the work</a>
+      <a class="act" href="https://github.com/hetttpatelll03-spec">github</a>
+    </p>
+    <dl class="rail">
+      <div><dt>edison, nj</dt><dd><time id="clock">--:--</time></dd></div>
+      <div><dt>building now</dt><dd>SouLzz, a voice assistant</dd></div>
+      <div><dt>class of</dt><dd>2028</dd></div>
+    </dl>
   </section>
 
-  <section id="about" class="section container">
-    <h2 class="section-title reveal">About</h2>
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="head">
+      <h2 id="work-h">work</h2>
+      <p class="hint">open a line to see how it works. keys 1 to 4 jump straight there.</p>
+    </div>
+
+    <ol class="queue">
+      <li>
+        <details class="job" data-key="1">
+          <summary>
+            <span class="job-name">SouLzz</span>
+            <span class="job-what">voice assistant for my Windows PC</span>
+            <span class="job-meta">python · local llm + claude · in daily use</span>
+          </summary>
+          <div class="job-body">
+            <p>I say "hey souls" or press a key, it listens, thinks, and talks back. A local model (Gemma via Ollama) answers everyday questions for free and offline. Harder ones go to Claude.</p>
+            <ul class="how">
+              <li>common commands (volume, timers, open an app) skip the model through a regex fast path: under 1 ms instead of 4 to 10 s</li>
+              <li>23 tools: calendar, read-only Gmail, timers, media keys, a look-at-my-screen tool</li>
+              <li>a 3D status screen drawn on a plain canvas, no libraries</li>
+              <li>223 unit tests, stdlib unittest</li>
+            </ul>
+            <p class="links"><span class="note">code: private for now, it runs on my machine with my keys</span></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="2">
+          <summary>
+            <span class="job-name">Desk Board</span>
+            <span class="job-what">a fullscreen board for my desk</span>
+            <span class="job-meta">html · js · installable web app · in daily use</span>
+          </summary>
+          <div class="job-body">
+            <p>One screen that shows what's coming up, to-dos, today's plan, a meal plan, a chore chart and a photo frame. It installs like an app and syncs through a Google Apps Script.</p>
+            <ul class="how">
+              <li>plain HTML, CSS and JavaScript in one file</li>
+              <li>tap a chore to rename it, and errors say exactly why the sync failed</li>
+            </ul>
+            <p class="links"><a href="https://github.com/hetttpatelll03-spec/deskboard">view the code</a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="3">
+          <summary>
+            <span class="job-name">Campus Food Spots</span>
+            <span class="job-what">find and review food near campus</span>
+            <span class="job-meta">swift · html/js · hackathon, team of 4</span>
+          </summary>
+          <div class="job-body">
+            <p>An iOS and web app for students to find and review food spots around campus, built at a hackathon with three teammates.</p>
+            <ul class="how">
+              <li>Google Maps for search and the map, Google Sign-In for accounts</li>
+              <li>I worked on features, UI code reviews and our Git workflow</li>
+            </ul>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="4">
+          <summary>
+            <span class="job-name">Recovery Support</span>
+            <span class="job-what">nearby meetings and progress tracking</span>
+            <span class="job-meta">swift · html/js · hackathon, team of 4</span>
+          </summary>
+          <div class="job-body">
+            <p>An iOS and web prototype to help people in addiction recovery find nearby support meetings and track their progress.</p>
+            <ul class="how">
+              <li>Google Maps to locate meetings, Google Sign-In for accounts</li>
+              <li>we shipped a working prototype inside the hackathon time limit</li>
+            </ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">about</h2>
     <div class="about-grid">
-      <p class="reveal">
-        I'm a Computer Science student at Rutgers University – New Brunswick, expecting to graduate in
-        May 2028. For nearly three years I've worked at Amazon's LGA5 facility in Edison, NJ, as a
-        Sortation Associate and, more recently, a Process Guide in the DDU Dispatch operation — routing
-        packages to the right trucks, enforcing lane cutoffs, and troubleshooting exceptions in real time
-        on a high-volume floor.
-      </p>
-      <p class="reveal">
-        That operations background is what makes my software projects different from the usual tutorial
-        clones: I model processes I've actually run, not ones I read about. Alongside my CS coursework
-        I've also been working through corporate finance — time value of money, bond valuation, DuPont
-        analysis — which shows up in one of the projects below.
-      </p>
-    </div>
-  </section>
-
-  <section id="projects" class="section container">
-    <h2 class="section-title reveal">Projects</h2>
-    <div class="project-grid">
-
-      <article class="project-card reveal">
-        <h3>Warehouse Dispatch Scheduler</h3>
-        <p>
-          A Java simulation of a warehouse sortation and dispatch operation — the same process I run
-          every shift. Routes inbound packages to dispatch lanes by destination zone, enforces truck
-          weight capacity and cutoff times, prioritizes time-critical freight, and reports an
-          end-of-shift on-time dispatch rate.
-        </p>
-        <ul class="project-tags">
-          <li>Java 21</li>
-          <li>Maven</li>
-          <li>JUnit 5</li>
-        </ul>
-        <div class="project-links">
-          <a href="https://github.com/hetttpatelll03-spec/warehouse-dispatch-scheduler">View on GitHub →</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <h3>Corporate Finance Toolkit</h3>
-        <p>
-          A dependency-free Python library implementing corporate finance calculations from my Rutgers
-          coursework: time value of money, bond pricing &amp; yield-to-maturity, the DuPont ROE
-          identity, cash flow from assets, and sustainable growth rate — with a CLI on top and 33
-          unit tests checked against textbook examples.
-        </p>
-        <ul class="project-tags">
-          <li>Python 3</li>
-          <li>argparse</li>
-          <li>unittest</li>
-        </ul>
-        <div class="project-links">
-          <a href="https://github.com/hetttpatelll03-spec/corporate-finance-toolkit">View on GitHub →</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="skills" class="section container">
-    <h2 class="section-title reveal">Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-group reveal">
-        <h3>Languages</h3>
-        <p>Java, Python, SQL</p>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Tools</h3>
-        <p>Git &amp; GitHub, Maven, JUnit, Linux/shell</p>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Coursework</h3>
-        <p>Data structures, corporate finance, discrete structures</p>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Operations</h3>
-        <p>Warehouse sortation &amp; dispatch, process documentation, floor troubleshooting</p>
+      <img class="photo" src="assets/profile.jpg" alt="Het Patel" width="320" height="320" loading="lazy">
+      <div class="about-text">
+        <p>I'm studying computer science with a data science minor at Rutgers, New Brunswick, graduating May 2028.</p>
+        <p>Since August 2023 I've worked at Amazon's LGA5 delivery station in Edison. I started on sortation and got promoted to Process Guide. Now I help keep outbound dispatch on time, solve package problems and coordinate with drivers.</p>
+        <p>That job is why I like building small, reliable tools. On the floor, a thing either works at 2am or it doesn't.</p>
+        <dl class="stack">
+          <div><dt>languages</dt><dd>Python, Java, Swift, JavaScript, SQL, R</dd></div>
+          <div><dt>tools</dt><dd>Git, Claude API, Ollama, Whisper, Google APIs</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section container">
-    <h2 class="section-title reveal">Contact</h2>
-    <p class="contact-intro reveal">Open to software engineering, IT, and ops-tech roles — happy to talk about any of the above.</p>
-    <div class="contact-links reveal">
-      <a class="btn btn-primary" href="mailto:hetttpatelll03@gmail.com">Email me</a>
-      <a class="btn btn-secondary" href="https://github.com/hetttpatelll03-spec">GitHub</a>
-    </div>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">say hi<span class="cursor" aria-hidden="true"></span></h2>
+    <p class="lede">I'm looking for a software engineering internship.</p>
+    <p class="actions">
+      <a class="act act-main" href="mailto:hetttpatelll03@gmail.com">email me</a>
+      <a class="act" href="https://github.com/hetttpatelll03-spec">github</a>
+      <a class="act" href="https://www.linkedin.com/in/het-patel-81808b328">linkedin</a>
+    </p>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <p class="container">&copy; <span id="year"></span> Het Patel. Built with plain HTML, CSS &amp; JS, hosted on GitHub Pages.</p>
+<footer class="foot">
+  <p>set in Jersey 10 and Pixelify Sans. no frameworks. made in Edison, NJ, <span id="year">2026</span>.</p>
 </footer>
 
-<script src="assets/main.js"></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>

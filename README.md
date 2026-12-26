@@ -3,14 +3,14 @@
 My personal portfolio site — plain HTML, CSS, and JS, no build step, hosted for free on
 GitHub Pages.
 
-**Live site:** `https://hetttpatelll03-spec.github.io/portfolio-site/` (once Pages is enabled — see below)
+**Live site:** `https://hetttpatelll03-spec.github.io/portfolio-site/`
 
 ## Structure
 
 ```
 index.html          # all page content
-assets/style.css     # styling, incl. light/dark theme via CSS variables
-assets/main.js       # dark-mode toggle (remembered via localStorage) + footer year
+assets/style.css     # styling
+assets/main.js       # 3D point field, project list, Edison clock
 ```
 
 ## Running locally
