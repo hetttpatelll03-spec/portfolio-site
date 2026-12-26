@@ -36,7 +36,8 @@
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     var job = document.querySelector('.job[data-key="' + e.key + '"]');
     if (!job) return;
-    job.open = true;
+    // close the others first, or their collapse moves the page after the scroll
+    jobs.forEach(function (other) { other.open = other === job; });
     var summary = job.querySelector("summary");
     summary.focus({ preventScroll: true });
     job.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });

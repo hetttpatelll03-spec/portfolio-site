@@ -31,6 +31,17 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Pixelify's 5 reads as S and its 7 as 1, so body digits come from Jersey 10 */
+@font-face {
+  font-family: "Digits";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/jersey-10-400-latin.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+  size-adjust: 125%;
+}
+
 :root {
   --void: #050506;
   --ash: #1a1a1b;
@@ -40,7 +51,7 @@
   --signal: #ffb02e;
 
   --display: "Jersey 10", "Pixelify Sans", ui-monospace, monospace;
-  --text: "Pixelify Sans", ui-monospace, monospace;
+  --text: "Digits", "Pixelify Sans", ui-monospace, monospace;
 
   --unit: 0.5rem;
   --edge: clamp(1.25rem, 5vw, 4.5rem);

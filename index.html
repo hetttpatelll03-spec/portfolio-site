@@ -43,7 +43,7 @@
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="head">
       <h2 id="work-h">work</h2>
-      <p class="hint">open a line to see how it works. keys 1 to 4 jump straight there.</p>
+      <p class="hint">open a line to see how it works. keys 1 to 7 jump straight there.</p>
     </div>
 
     <ol class="queue">
@@ -60,7 +60,7 @@
               <li>common commands (volume, timers, open an app) skip the model through a regex fast path: under 1 ms instead of 4 to 10 s</li>
               <li>23 tools: calendar, read-only Gmail, timers, media keys, a look-at-my-screen tool</li>
               <li>a 3D status screen drawn on a plain canvas, no libraries</li>
-              <li>223 unit tests, stdlib unittest</li>
+              <li>249 unit tests, stdlib unittest</li>
             </ul>
             <p class="links"><span class="note">code: private for now, it runs on my machine with my keys</span></p>
           </div>
@@ -68,6 +68,60 @@
       </li>
       <li>
         <details class="job" data-key="2">
+          <summary>
+            <span class="job-name">Agent Gate</span>
+            <span class="job-what">a safety check for AI agents</span>
+            <span class="job-meta">python · no dependencies · 28 tests</span>
+          </summary>
+          <div class="job-body">
+            <p>An AI agent with tools can delete files or run commands, and a web page can trick it into doing so. This sits between the agent and its tools, checks every call against a rules file, then allows it, blocks it or asks me first.</p>
+            <ul class="how">
+              <li>deny always wins, and anything the rules don't mention is blocked</li>
+              <li>paths are fully resolved first, so shortcuts and links can't sneak out of the workspace</li>
+              <li>every call goes to an audit log with obvious secrets removed</li>
+            </ul>
+            <p class="links"><a href="https://github.com/hetttpatelll03-spec/agent-gate">view the code</a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="3">
+          <summary>
+            <span class="job-name">Stock Stream</span>
+            <span class="job-what">stock metrics that update on every bar</span>
+            <span class="job-meta">python · no dependencies · 7 tests</span>
+          </summary>
+          <div class="job-body">
+            <p>Takes a stock calculation that runs once a day and makes it update on every 1-minute bar, then proves both versions give the same answers. For research and learning, not trading advice.</p>
+            <ul class="how">
+              <li>matched the full-day version on all 1,173 bars of a real trading day</li>
+              <li>1.6 µs per update, against 17 ms to re-run the whole day</li>
+              <li>VWAP, moving average, z-score and opening range, each in constant time per bar</li>
+            </ul>
+            <p class="links"><a href="https://github.com/hetttpatelll03-spec/stock-stream">view the code</a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="4">
+          <summary>
+            <span class="job-name">Movie Recommender</span>
+            <span class="job-what">a recommender with a fast scoring loop</span>
+            <span class="job-meta">java 17 · vector api · 5 tests</span>
+          </summary>
+          <div class="job-body">
+            <p>Recommends movies from the MovieLens ratings by finding ones that the same people rated in a similar way. I wrote the scoring loop twice, once plainly and once with Java's Vector API, and measured both.</p>
+            <ul class="how">
+              <li>about 5x faster: roughly 115 ms per recommendation instead of 570 to 600 ms</li>
+              <li>tests check that both loops give exactly the same results</li>
+              <li>timed with my own harness, and the README lists the limits</li>
+            </ul>
+            <p class="links"><a href="https://github.com/hetttpatelll03-spec/movie-recommender">view the code</a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="job" data-key="5">
           <summary>
             <span class="job-name">Desk Board</span>
             <span class="job-what">a fullscreen board for my desk</span>
@@ -84,7 +138,7 @@
         </details>
       </li>
       <li>
-        <details class="job" data-key="3">
+        <details class="job" data-key="6">
           <summary>
             <span class="job-name">Campus Food Spots</span>
             <span class="job-what">find and review food near campus</span>
@@ -100,7 +154,7 @@
         </details>
       </li>
       <li>
-        <details class="job" data-key="4">
+        <details class="job" data-key="7">
           <summary>
             <span class="job-name">Recovery Support</span>
             <span class="job-what">nearby meetings and progress tracking</span>
